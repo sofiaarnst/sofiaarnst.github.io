@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio de Sofía Arnst</title>
+<meta name="claude:search" content="Portfolio de Sofía Arnst con trabajos universitarios y proyectos personales. Galería con filtros por categoría y ficha de cada obra, sección sobre mí y contacto.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ee;--fg:#1c1a18;--mut:#6d665e;--line:#ddd6cc;--acc:#c2452d}
+@media (prefers-color-scheme:dark){:root{--bg:#141312;--fg:#eee9e2;--mut:#a39b91;--line:#302d2a;--acc:#ee7a60}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:0 24px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15}
+nav{display:flex;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line);gap:16px;flex-wrap:wrap}
+nav a{color:var(--fg);text-decoration:none;margin-left:18px}
+header{padding:72px 0 48px}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);max-width:14ch}
+header p{color:var(--mut);max-width:48ch;margin-top:18px}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:99px;padding:6px 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:28px}
+.card{border:0;border-radius:0;padding:0;text-align:left}
+.arte{aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden;background:var(--line);color:var(--mut);font-size:.85rem}
+.arte img{width:100%;height:100%;object-fit:cover}
+.card:hover .arte{outline:2px solid var(--acc)}
+.card h3{margin-top:12px;font-size:1.2rem}
+small{color:var(--mut)}
+section{padding:72px 0 0}
+section h2{font-size:2rem;margin-bottom:14px}
+section p{max-width:60ch;margin-bottom:12px}
+section a{color:var(--acc)}
+footer{margin-top:72px;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--mut)}
+dialog{margin:auto;width:min(1000px,96vw);max-height:92vh;background:var(--bg);color:var(--fg);border:1px solid var(--line);padding:20px}
+dialog::backdrop{background:#000c}
+.pagina{display:block;width:100%;height:auto;margin-top:16px;border:1px solid var(--line);background:#fff}
+dialog h3{font-size:1.6rem;margin:14px 0 4px}
+dialog button{margin-top:16px}
+.carpeta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px;align-items:start}
+.carpeta .grande{grid-column:1/-1}
+.carpeta .obra{display:block;width:100%;border:0;border-radius:0;padding:0;margin:0;cursor:zoom-in}
+.carpeta .grande .obra{cursor:zoom-out}
+.carpeta figcaption{color:var(--mut);font-size:.9rem;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><strong>Sofía Arnst</strong><div><a href="#trabajos">Trabajos</a><a href="#sobre">Sobre mí</a><a href="#contacto">Contacto</a></div></nav>
+<header>
+<h1>Portfolio</h1>
+<p>Una selección de trabajos de mi carrera universitaria y proyectos propios.</p>
+</header>
+<main id="trabajos">
+<div class="filtros" id="filtros"></div>
+<div class="grid" id="grid"></div>
+</main>
+<section id="sobre">
+<h2>Sobre mí</h2>
+<p>Soy Sofía, estudiante de la carrera de Arte y Diseño Digital en la Universidad del Salvador. Me considero una persona creativa, comprometida y curiosa, con entusiasmo por aprender, explorar nuevas ideas y afrontar desafíos que me permitan desarrollar mis habilidades.</p>
+<p>Mis principales intereses se encuentran en el dibujo, la ilustración y el desarrollo visual. Me atrae especialmente la posibilidad de aplicar estas disciplinas a distintos tipos de proyectos, tanto audiovisuales como gráficos, explorando áreas como el arte conceptual, el diseño de personajes, props y ambientes.</p>
+<p><small>Herramientas: Clip Studio Paint · Illustrator · Photoshop · Canva</small></p>
+</section>
+<section id="contacto">
+<h2>Contacto</h2>
+<p><a href="mailto:sofia.arnst@gmail.com">sofia.arnst@gmail.com</a> · <a href="https://www.linkedin.com/in/sof%C3%ADa-arnst-5991a8420/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/sopicita/" target="_blank" rel="noopener">Instagram @sopicita</a></p>
+</section>
+<footer>© <span id="anio"></span> Sofía Arnst</footer>
+</div>
+<dialog id="ficha"><button onclick="ficha.close()">Cerrar</button><div id="detalle"></div><button onclick="ficha.close()">Cerrar</button></dialog>
+<script src="trabajos.js"></script>
+<script>
+const T = window.TRABAJOS || [], $ = id => document.getElementById(id);
+const el = (tag, txt, cls) => { const e = document.createElement(tag); if (txt) e.textContent = txt; if (cls) e.className = cls; return e; };
+function arte(t){
+  const d = el('div', '', 'arte');
+  if (t.imagen) { const i = el('img'); i.src = t.imagen; i.alt = t.titulo; i.loading = 'lazy'; d.append(i); }
+  else d.textContent = 'Ejemplo · tu obra va acá';
+  return d;
+}
+function galeria(t){
+  const g = el('div', '', t.carpeta ? 'carpeta' : '');
+  (t.paginas || []).forEach((p, n) => {
+    const i = el('img', '', 'pagina'); i.src = p.src || p; i.alt = p.titulo || t.titulo + ', página ' + (n + 1); i.loading = 'lazy';
+    if (!t.carpeta) { g.append(i); return; }
+    const f = el('figure'), b = el('button', '', 'obra'); b.append(i); b.onclick = () => f.classList.toggle('grande');
+    f.append(b, el('figcaption', p.titulo)); g.append(f);
+  });
+  return g;
+}
+function abrir(t){
+  $('detalle').replaceChildren(el('h3', t.titulo),
+    el('small', [t.categoria, t.materia, t.anio, t.herramientas].filter(Boolean).join(' · ')), el('p', t.descripcion),
+    galeria(t));
+  $('ficha').showModal(); $('ficha').scrollTop = 0;
+}
+function pintar(cat){
+  $('grid').replaceChildren(...T.filter(t => cat === 'Todo' || t.categoria === cat).map(t => {
+    const b = el('button', '', 'card'); b.append(arte(t), el('h3', t.titulo), el('small', [t.categoria, t.carpeta ? t.paginas.length + ' dibujos' : t.anio].filter(Boolean).join(' · ')));
+    b.onclick = () => abrir(t); return b;
+  }));
+  if (!$('grid').children.length) $('grid').append(el('p', 'Próximamente.'));
+  [...$('filtros').children].forEach(b => b.setAttribute('aria-pressed', b.textContent === cat));
+}
+['Todo', 'Trabajos universitarios', 'Proyectos personales'].forEach(c => { const b = el('button', c); b.onclick = () => pintar(c); $('filtros').append(b); });
+pintar('Todo');
+$('anio').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

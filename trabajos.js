@@ -8,16 +8,16 @@ window.TRABAJOS = [
     "materia": "Taller de AyDD I · USAL",
     "herramientas": "",
     "descripcion": "Identidad para un festival de k-pop en Argentina: logotipo, paleta, texturas y tipografías, aplicados a afiche programático, vía pública, entradas, pulsera y merchandising.",
-    "imagen": "img/kfest-portada.jpg",
+    "imagen": "kfest-portada.jpg",
     "paginas": [
-      "img/kfest-01.jpg",
-      "img/kfest-02.jpg",
-      "img/kfest-03.jpg",
-      "img/kfest-04.jpg",
-      "img/kfest-05.jpg",
-      "img/kfest-06.jpg",
-      "img/kfest-07.jpg",
-      "img/kfest-08.jpg"
+      "kfest-01.jpg",
+      "kfest-02.jpg",
+      "kfest-03.jpg",
+      "kfest-04.jpg",
+      "kfest-05.jpg",
+      "kfest-06.jpg",
+      "kfest-07.jpg",
+      "kfest-08.jpg"
     ]
   },
   {
@@ -27,27 +27,27 @@ window.TRABAJOS = [
     "materia": "Taller de AyDD I · USAL",
     "herramientas": "",
     "descripcion": "Jo, Vera y Lily, tres protagonistas de un mundo fantástico. Incluye historia, bocetos, turnarounds, expresiones, poses, props y escenarios con distintas iluminaciones.",
-    "imagen": "img/biblia-portada.jpg",
+    "imagen": "biblia-portada.jpg",
     "paginas": [
-      "img/biblia-01.jpg",
-      "img/biblia-02.jpg",
-      "img/biblia-03.jpg",
-      "img/biblia-04.jpg",
-      "img/biblia-05.jpg",
-      "img/biblia-06.jpg",
-      "img/biblia-07.jpg",
-      "img/biblia-08.jpg",
-      "img/biblia-09.jpg",
-      "img/biblia-10.jpg",
-      "img/biblia-11.jpg",
-      "img/biblia-12.jpg",
-      "img/biblia-13.jpg",
-      "img/biblia-14.jpg",
-      "img/biblia-15.jpg",
-      "img/biblia-16.jpg",
-      "img/biblia-17.jpg",
-      "img/biblia-18.jpg",
-      "img/biblia-19.jpg"
+      "biblia-01.jpg",
+      "biblia-02.jpg",
+      "biblia-03.jpg",
+      "biblia-04.jpg",
+      "biblia-05.jpg",
+      "biblia-06.jpg",
+      "biblia-07.jpg",
+      "biblia-08.jpg",
+      "biblia-09.jpg",
+      "biblia-10.jpg",
+      "biblia-11.jpg",
+      "biblia-12.jpg",
+      "biblia-13.jpg",
+      "biblia-14.jpg",
+      "biblia-15.jpg",
+      "biblia-16.jpg",
+      "biblia-17.jpg",
+      "biblia-18.jpg",
+      "biblia-19.jpg"
     ]
   },
   {
@@ -58,22 +58,22 @@ window.TRABAJOS = [
     "herramientas": "",
     "descripcion": "",
     "carpeta": true,
-    "imagen": "img/dibujos-portada.jpg",
+    "imagen": "dibujos-portada.jpg",
     "paginas": [
       {
-        "src": "img/dibujo-candy-pop.jpg",
+        "src": "dibujo-candy-pop.jpg",
         "titulo": "Candy Pop"
       },
       {
-        "src": "img/dibujo-cool-sweet.jpg",
+        "src": "dibujo-cool-sweet.jpg",
         "titulo": "Cool & Sweet"
       },
       {
-        "src": "img/dibujo-hydra.jpg",
+        "src": "dibujo-hydra.jpg",
         "titulo": "HYDRA"
       },
       {
-        "src": "img/dibujo-drifting-in-space.jpg",
+        "src": "dibujo-drifting-in-space.jpg",
         "titulo": "Drifting in Space"
       }
     ]
